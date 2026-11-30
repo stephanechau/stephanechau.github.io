@@ -566,7 +566,7 @@ a.card{text-decoration:none;color:inherit}
 .cp-card .g{display:inline-block;font:10.5px "Anonymous Pro",monospace;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);text-shadow:none}
 .cp-card b{display:block;font-size:18px;margin:6px 0 4px}
 .cp-card p{margin:0;font-size:14px;line-height:1.45;color:#cdd5f5}
-.cp-track{position:relative;height:calc(8 * 42vh + 80vh);margin-top:14px}.cpm{padding:10px;position:sticky;top:10px}.daymap{display:none!important}
+.cp-track{position:relative;height:calc(9 * 42vh + 80vh);margin-top:14px}.cpm{padding:10px;position:sticky;top:10px}.daymap{display:none!important}
 @media (min-width:821px){.ov{grid-template-columns:1fr}}
 @media (max-width:760px){.rv-hint,.cp-hint{font-size:10.5px}.rv{padding:12px 10px}.rv-card,.cp-card{width:88%}.cpm{padding:6px}}
 
@@ -1322,7 +1322,7 @@ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)on=true}),{thres
 (()=>{
 if(typeof DAY==='undefined')return;
 const cv=document.getElementById('cp-cv'),ctx=cv.getContext('2d'),card=document.getElementById('cp-card');
-const X={"dir": "Direction", "dird": "Priorités, arbitrages et alignement avec la direction.", "vp": "Vie perso", "inp": "ENTRÉES", "out": "RÉSULTATS"};
+const X={"dir": "Direction", "dird": "Priorités, arbitrages et alignement avec la direction.", "vp": "Vie perso", "inp": "ENTRÉES", "out": "RÉSULTATS", "k1": " projets", "k2": " M€+ EBIT", "k2p": "", "k3": " collaborateurs", "tr": "Transformation", "trd": "4 transformations majeures en moins de 10 ans : intégration Altran → Capgemini, organisation par métiers, délocalisation (Inde, Maroc, Portugal), segmentation business / management.", "k4": " transformations", "vpt": "Loisirs|Sorties|Ados|Sport|Amis|Famille"};
 const vpd=TX.vpc.join(' ').replace(/\s+/g,' ').trim()+'.';
 // lignes : entrées (gauche) → boussole → résultats (droite)
 const L=[
@@ -1332,7 +1332,8 @@ const L=[
  {n:DAY[4].n,d:DAY[4].d,c:'#22d3ee',z:0.32,io:'in',ic:'ia'},
  {n:X.vp,d:vpd,c:'#8b5cf6',z:0.12,io:'in',ic:'life'},
  {n:DAY[1].n,d:DAY[1].d,c:'#8b5cf6',z:0.72,io:'out',ic:'data'},
- {n:DAY[5].n,d:DAY[5].d,c:'#22d3ee',z:0.30,io:'out',ic:'val'}];
+ {n:DAY[5].n,d:DAY[5].d,c:'#22d3ee',z:0.30,io:'out',ic:'val'},
+ {n:X.tr,d:X.trd,c:'#f472b6',z:0.06,io:'out',ic:'trf'}];
 const CAP={n:DAY[0].n,d:DAY[0].d,c:'#fbbf24'};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W=0,H=0,DPR=1,portrait=false,T=0,last=0,on=false,appear=0,cur=-1,auto=true,autoT=99,autoI=0,anchor=null,needle=-Math.PI/2,CZ=0.5;
@@ -1346,7 +1347,7 @@ function proj(x,z){{const ph=RM?0:Math.sin(T*0.6)*(portrait?0.24:0.36),dz=(z-CZ)
  const sw=portrait?W*0.40:W*0.55;const sk=portrait?0:-0.08;return[W*0.5+(x+sk*z)*sw*(0.55+0.45*k),hor+(base-hor)*k]}
 function hexA(c,a){const n=parseInt(c.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`}
 function glow(x,y,r,c,a){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,hexA(c,a));g.addColorStop(1,hexA(c,0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
-let SH=0;const track=document.getElementById('cp-track'),SEQ=[99,0,1,2,3,4,5,6];let lastStep=-1;
+let SH=0;const track=document.getElementById('cp-track'),SEQ=[99,0,1,2,3,4,5,6,7];let lastStep=-1;
 function layout(){const w=cv.parentElement.clientWidth||600;portrait=w<640;W=w;let vis=innerHeight;const nv=document.getElementById('nav');if(nv){const q=nv.getBoundingClientRect();if(q.top>innerHeight*0.5&&q.top<innerHeight)vis=q.top}
  H=portrait?Math.round(Math.max(430,Math.min(vis-34,w*1.75))):Math.round(Math.min(innerHeight*0.8,Math.max(400,Math.min(520,w*0.5))));SH=portrait?H-170:H;
  DPR=Math.min(2,devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;cv.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);if(cur!==-1)placeCard(cur)}
@@ -1363,6 +1364,13 @@ function drawLine(l,i){const sel=i===cur,a=appear,P=l.pts.map(p=>proj(p[0],p[1])
  for(let k=0;k<4;k++){const back=k>=2,f0=((T*(sel?0.45:0.3)+(k%2)*0.5+i*0.17+(back?0.25:0))%1),f=back?1-f0:f0,j=Math.min(n-1,Math.floor(f*(P.length-1)));if(j<n-1){const p=P[j];glow(p[0],p[1],sel?9:6,back?'#fbbf24':l.c,0.95);ctx.fillStyle=back?'#fef3c7':'#fff';ctx.beginPath();ctx.arc(p[0],p[1],1.8,0,7);ctx.fill()}}
  // nœud + libellé
  if(n>=(l.io==='in'?4:P.length-4)){const q=proj(l.node[0],l.node[1]);glow(q[0],q[1],sel?30:20,l.c,sel?0.8:0.45);icon(l.ic,q[0],q[1],(portrait?15:21)*(sel?1.15:1),l.c,sel);
+  if((l.io==='out'||l.ic==='team')){// compteur qui monte au rythme des flux
+   const tgt=l.ic==='team'?1000:l.ic==='trf'?4:60,ph=(T*0.16+({val:0.35,team:0.6,trf:0.8}[l.ic]||0))%1,v=Math.round(tgt*Math.min(1,1-Math.pow(1-Math.min(1,ph/0.6),3))),pop=ph>0.6&&ph<0.7?1+(0.7-ph)*4:1;
+   const v2=l.ic==='trf'?1+Math.min(3,Math.floor(Math.min(1,ph/0.6)*4)):v;
+   const txt=l.ic==='data'?'~'+v+X.k1:l.ic==='team'?(v>=1000?'1 000+':v)+(portrait?'':X.k3):l.ic==='trf'?v2+X.k4:X.k2p+v+X.k2,fs=(portrait?11:14)*pop,yy=portrait&&l.ic==='trf'?q[1]+5:q[1]+(portrait?28:36);
+   ctx.save();ctx.font=`800 ${fs}px "DM Sans",sans-serif`;const tw2=ctx.measureText(txt).width;let tx2=Math.max(6,Math.min(W-tw2-6,portrait&&l.ic==='team'?q[0]-14:portrait&&l.ic==='trf'?q[0]-tw2-26:q[0]-tw2/2));
+   ctx.fillStyle='rgba(8,12,38,.75)';ctx.strokeStyle=hexA('#fbbf24',0.7);ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(tx2-7,yy-fs-3,tw2+14,fs+9,7);ctx.fill();ctx.stroke();
+   ctx.fillStyle='#fde68a';ctx.shadowColor='#fbbf24';ctx.shadowBlur=ph>0.6&&ph<0.75?14:4;ctx.textAlign='left';ctx.fillText(txt,tx2,yy);ctx.restore()}
   if(!(sel&&card.classList.contains('show'))){ctx.fillStyle=sel?'#ffffff':'#dbe4ff';ctx.font=`700 ${portrait?14.5:17}px "DM Sans",system-ui,sans-serif`;
    const nm=portrait?l.n.split(' & ')[0]:l.n;const tw=ctx.measureText(nm).width,rr=(portrait?15:21)+8;let tx=l.io==='in'?q[0]+rr:q[0]-rr-tw;let ty=q[1]+4.5;if(portrait&&l.io==='out'){tx=q[0]-tw/2;ty=q[1]-rr+2}tx=Math.max(8,Math.min(W-tw-8,tx));ctx.textAlign='left';ctx.fillText(nm,tx,ty)}}
 }
@@ -1376,6 +1384,7 @@ function icon(t,x,y,r,c,sel){ctx.save();ctx.fillStyle='rgba(8,12,38,.92)';ctx.st
  else if(t==='ia'){ctx.strokeRect(-0.5*u,-0.5*u,u,u);ctx.fillRect(-0.18*u,-0.18*u,0.36*u,0.36*u);ctx.beginPath();[-0.22,0.22].forEach(o=>{ctx.moveTo(o*u,-0.5*u);ctx.lineTo(o*u,-0.85*u);ctx.moveTo(o*u,0.5*u);ctx.lineTo(o*u,0.85*u);ctx.moveTo(-0.5*u,o*u);ctx.lineTo(-0.85*u,o*u);ctx.moveTo(0.5*u,o*u);ctx.lineTo(0.85*u,o*u)});ctx.stroke()}
  else if(t==='life'){ctx.moveTo(0,0.7*u);ctx.bezierCurveTo(-1.1*u,-0.05*u,-0.55*u,-0.95*u,0,-0.35*u);ctx.bezierCurveTo(0.55*u,-0.95*u,1.1*u,-0.05*u,0,0.7*u);ctx.fillStyle=hexA(c,0.85);ctx.fill();ctx.stroke()}
  else if(t==='data'){[[-0.55,0.35],[-0.1,0.75],[0.35,1.15]].forEach(([a,h])=>{ctx.strokeRect(a*u,(0.6-h)*u,0.3*u,h*u)});ctx.beginPath();ctx.moveTo(-0.8*u,0.62*u);ctx.lineTo(0.8*u,0.62*u);ctx.stroke()}
+ else if(t==='trf'){ctx.lineWidth=Math.max(1.4,r*0.1);ctx.arc(0,0,0.6*u,-2.4,0.9);ctx.stroke();ctx.beginPath();ctx.arc(0,0,0.6*u,0.74,4.04);ctx.stroke();[[0.9,1],[4.04,1]].forEach(([an])=>{const x2=Math.cos(an)*0.6*u,y2=Math.sin(an)*0.6*u,tx=-Math.sin(an),ty=Math.cos(an);ctx.beginPath();ctx.moveTo(x2+tx*0.32*u,y2+ty*0.32*u);ctx.lineTo(x2+Math.cos(an)*0.25*u,y2+Math.sin(an)*0.25*u);ctx.lineTo(x2-Math.cos(an)*0.25*u,y2-Math.sin(an)*0.25*u);ctx.closePath();ctx.fill()})}
  else if(t==='val'){ctx.moveTo(-0.75*u,-0.2*u);ctx.lineTo(-0.38*u,-0.62*u);ctx.lineTo(0.38*u,-0.62*u);ctx.lineTo(0.75*u,-0.2*u);ctx.lineTo(0,0.72*u);ctx.closePath();ctx.fillStyle=hexA(c,0.35);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(-0.75*u,-0.2*u);ctx.lineTo(0.75*u,-0.2*u);ctx.moveTo(-0.2*u,-0.62*u);ctx.lineTo(0,0.72*u);ctx.lineTo(0.2*u,-0.62*u);ctx.stroke()}
  ctx.restore()}
 function drawCompass(){const c=proj(0,CZ),r=compassR(),s=appear,sel=cur===99;if(s<0.3)return;const al=Math.min(1,(s-0.3)/0.4);
@@ -1412,7 +1421,7 @@ function frame(ts){
  if(on&&appear>0.3&&portrait){const r=track.getBoundingClientRect(),sh=track.firstElementChild.offsetHeight,span=Math.max(1,r.height-sh-20);const pr=Math.max(0,Math.min(0.999,(10-r.top)/span));const st=Math.floor(pr*SEQ.length);if(st!==lastStep){lastStep=st;show(SEQ[st])}}
  let d=target()-needle;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;needle+=d*Math.min(1,dt*(RM?20:3.2))+(RM?0:Math.sin(T*7)*0.002);
  ctx.clearRect(0,0,W,H);drawGrid();L.forEach((l,i)=>{if(i!==cur)drawLine(l,i)});if(cur>=0&&cur!==99)drawLine(L[cur],cur);drawCompass();
- ctx.fillStyle='rgba(170,182,226,.8)';ctx.font='700 12.5px "Anonymous Pro",monospace';if(!portrait){ctx.textAlign='left';ctx.fillText(X.inp,12,SH-12);ctx.textAlign='right';ctx.fillText(X.out,W-12,SH-12)}
+ ctx.fillStyle='rgba(170,182,226,.8)';ctx.font='700 12.5px "Anonymous Pro",monospace';
  SEQ.forEach((q,k)=>{const y=SH*0.5+(k-(SEQ.length-1)/2)*14,on2=k===lastStep;ctx.fillStyle=on2?'#22d3ee':'rgba(143,155,199,.45)';ctx.beginPath();ctx.arc(W-12,y,on2?3.6:2.4,0,7);ctx.fill()});
  if(anchor&&card.classList.contains('show')){const[x,y]=anchorPt(anchor.i),r=card.getBoundingClientRect(),c=cv.getBoundingClientRect();
   const bx=Math.max(r.left-c.left+16,Math.min(r.right-c.left-16,x)),by=anchor.above?r.bottom-c.top:r.top-c.top;
@@ -1423,7 +1432,7 @@ function placeCard(i){const[x,y]=anchorPt(i),w=card.offsetWidth,h=card.offsetHei
  if(portrait){card.style.left=((W-w)/2)+'px';card.style.top=(SH+8)+'px';anchor={i,above:false};return}
  let t=y-gap-h,above=true;if(t<8){t=y+gap;above=false}t=Math.max(8,Math.min(H-h-8,t));const l=Math.max(8,Math.min(W-w-8,x-w/2));
  card.style.left=l+'px';card.style.top=t+'px';anchor={i,above}}
-function show(i){cur=i;const o=i===99?CAP:L[i],tag=i===99?'':(L[i].io==='in'?X.inp:X.out);
+function show(i){cur=i;const o=i===99?CAP:L[i],tag='';
  card.style.setProperty('--c',o.c);card.innerHTML=(tag?`<span class="g">${tag}</span>`:'')+`<b>${o.n}</b><p>${o.d}</p>`;card.classList.add('show');placeCard(i)}
 function hit(e){const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;const c=proj(0,CZ);if(Math.hypot(mx-c[0],(my-c[1])/0.6)<compassR()*1.05)return 99;
  let b=-1,bd=1e9;L.forEach((l,i)=>{l.pts.forEach(p=>{const q=proj(p[0],p[1]),d=Math.hypot(mx-q[0],my-q[1]);if(d<bd){bd=d;b=i}})});if(bd<(portrait?30:20))return b;
